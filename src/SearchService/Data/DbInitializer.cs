@@ -1,5 +1,6 @@
 using System;
 using System.Text.Json;
+using Contracts;
 using MongoDB.Driver;
 using MongoDB.Entities;
 using SearchService.Models;
