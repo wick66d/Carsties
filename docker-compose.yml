@@ -46,7 +46,7 @@ services:
       timeout: 5s
       retries: 8
   auction-svc:
-    image: wick66d/auction-svc:latest
+    image: wick66d/carsties-auction-svc:latest
     build:
       context: .
       dockerfile: src/AuctionService/Dockerfile
@@ -64,7 +64,7 @@ services:
       rabbitmq:
         condition: service_healthy
   search-svc:
-    image: wick66d/search-svc:latest
+    image: wick66d/carsties-search-svc:latest
     build:
       context: .
       dockerfile: src/SearchService/Dockerfile
@@ -82,7 +82,7 @@ services:
       rabbitmq:
         condition: service_healthy
   identity-svc:
-    image: wick66d/identity-svc:latest
+    image: wick66d/carsties-identity-svc:latest
     build:
       context: .
       dockerfile: src/IdentityService/Dockerfile
@@ -96,7 +96,7 @@ services:
       postgres:
         condition: service_healthy
   gateway-svc:
-    image: wick66d/gateway-svc:latest
+    image: wick66d/carsties-gateway-svc:latest
     build:
       context: .
       dockerfile: src/GatewayService/Dockerfile

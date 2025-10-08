@@ -1,0 +1,16 @@
+import React from "react";
+import Search from "./Search";
+import Logo from "./Logo";
+
+export default function NavBar() {
+  return (
+    <header
+      className="sticky top-0 z-50 flex justify-between
+     p-5 bg-white items-center text-gray-800 shadow-md"
+    >
+      <Logo />
+      <Search />
+      <div>Log in</div>
+    </header>
+  );
+}
