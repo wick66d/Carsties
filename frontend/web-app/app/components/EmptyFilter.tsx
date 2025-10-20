@@ -1,18 +1,24 @@
+"use client";
 import { useParamsStore } from "@/hooks/useParamsStore";
 import { Button } from "flowbite-react";
 import React from "react";
 import Heading from "./Heading";
+import { signIn } from "next-auth/react";
 
 type Props = {
   title?: string;
   subtitle?: string;
   showReset?: boolean;
+  showLogin?: boolean;
+  callbackUrl?: string;
 };
 
 export default function EmptyFilter({
   title = "No matches found",
   subtitle = "Try adjusting your search or filter to find what you're looking for.",
   showReset,
+  showLogin,
+  callbackUrl,
 }: Props) {
   const reset = useParamsStore((state) => state.reset);
   return (
@@ -22,6 +28,14 @@ export default function EmptyFilter({
         {showReset && (
           <Button outline onClick={reset}>
             Remove filters
+          </Button>
+        )}
+        {showLogin && (
+          <Button
+            outline
+            onClick={() => signIn("id-server", { redirectTo: callbackUrl })}
+          >
+            Login
           </Button>
         )}
       </div>
