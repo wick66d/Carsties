@@ -40,7 +40,7 @@ public class SearchController : ControllerBase
             query.Match(x => x.Seller == searchParams.Seller);
         }
 
-                if (!string.IsNullOrEmpty(searchParams.Winner))
+        if (!string.IsNullOrEmpty(searchParams.Winner))
         {
             query.Match(x => x.Winner == searchParams.Winner);
         }

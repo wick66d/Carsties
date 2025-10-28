@@ -10,6 +10,14 @@ type Props = {
 export default function CarImage({ imageUrl }: Props) {
   const [loading, setLoading] = useState(true);
 
+  if (!imageUrl || imageUrl === "") {
+    return (
+      <div className="w-full h-full flex items-center justify-center bg-gray-200">
+        <span className="text-gray-500">No image available</span>
+      </div>
+    );
+  }
+
   return (
     <Image
       src={imageUrl}
